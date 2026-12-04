@@ -644,7 +644,14 @@ els.share.addEventListener('click', async () => {
   track('share');
   if (navigator.share) {
     try {
-      await navigator.share({ title: 'Chat Rewind', text, url: location.origin + location.pathname });
+      const canvas = drawShareCard();
+      const blob = canvas ? await new Promise(resolve => canvas.toBlob(resolve, 'image/png')) : null;
+      const file = blob ? new File([blob], 'chat-rewind-card.png', { type: 'image/png' }) : null;
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Chat Rewind', text });
+      } else {
+        await navigator.share({ title: 'Chat Rewind', text, url: location.origin + location.pathname });
+      }
       return;
     } catch (_) {}
   }

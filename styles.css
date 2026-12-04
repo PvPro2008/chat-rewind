@@ -269,6 +269,8 @@ footer {
   color: var(--muted);
   border-top: 1px solid var(--line);
 }
+.footer-links { display: inline-flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.footer-links .hypestar-badge { display: inline-flex; opacity: 0.82; }
 
 @media (max-width: 900px) {
   .hero, .upload-grid, .privacy-section { grid-template-columns: 1fr; }
