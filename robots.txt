@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pvpro2008.github.io/chat-rewind/sitemap.xml

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat Rewind — Free WhatsApp Wrapped 2026</title>
+  <meta name="description" content="Turn a WhatsApp chat export into a private, shareable Wrapped-style year in review. Free, no sign-up, and your messages never leave your device.">
+  <meta name="theme-color" content="#0d2818">
+  <meta property="og:title" content="Chat Rewind — your WhatsApp chat, wrapped">
+  <meta property="og:description" content="Who texts first? Who replies faster? What was your longest streak? Find out in seconds. Free and private by design.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pvpro2008.github.io/chat-rewind/">
+  <meta property="og:image" content="https://pvpro2008.github.io/chat-rewind/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chat Rewind — Free WhatsApp Wrapped">
+  <meta name="twitter:description" content="Who texts first? Who replies faster? Your chat export becomes a private shareable Wrapped. No sign-up.">
+  <link rel="canonical" href="https://pvpro2008.github.io/chat-rewind/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Chat Rewind","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Private, free WhatsApp chat wrapped generator that runs locally in the browser.","url":"https://pvpro2008.github.io/chat-rewind/"}</script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="jszip.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Chat Rewind home">
+      <span class="brand-mark">↺</span>
+      <span>Chat Rewind</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Free WhatsApp Wrapped 2026</p>
+        <h1>Your chats have lore. Rewind them.</h1>
+        <p class="hero-subtitle">Upload a WhatsApp export and get a beautiful year-in-review: who texts first, who replies faster, your longest streak, late-night chaos, top emoji and the roles everyone earned.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#upload-card">Create my Rewind</a>
+          <button class="button ghost" id="hero-demo" type="button">Try the demo</button>
+        </div>
+        <div class="trust-row" aria-label="Product highlights">
+          <span>No sign-up</span>
+          <span>100% free</span>
+          <span>Processed on your device</span>
+        </div>
+      </div>
+      <div class="phone-preview" aria-hidden="true">
+        <div class="phone-card slide-mini">
+          <span class="mini-label">Your chat in 2026</span>
+          <strong>18,482 messages</strong>
+          <div class="mini-bars"><i style="height:72%"></i><i style="height:38%"></i><i style="height:91%"></i><i style="height:55%"></i><i style="height:81%"></i></div>
+          <span>Longest streak: 43 days</span>
+          <span>Peak chaos: 11 PM</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="upload-section" id="upload-card">
+      <div class="section-heading">
+        <p class="eyebrow">Start here</p>
+        <h2>Drop your chat export</h2>
+        <p>Choose the <code>.txt</code> or <code>.zip</code> file WhatsApp gives you. It is read locally in your browser — nothing is uploaded.</p>
+      </div>
+      <div class="upload-grid">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a WhatsApp chat export">
+          <input id="file-input" type="file" accept=".txt,.zip,text/plain,application/zip" hidden>
+          <div class="drop-icon">⇪</div>
+          <strong>Drop your export here</strong>
+          <span>or click to choose a file</span>
+          <small>Works with one-on-one and group chats</small>
+        </div>
+        <div class="how-card" id="how">
+          <h3>How to export</h3>
+          <ol>
+            <li>Open the chat in WhatsApp.</li>
+            <li>Tap the chat name or ⋮ → More.</li>
+            <li>Choose <strong>Export chat</strong> → <strong>Without media</strong>.</li>
+            <li>Upload the exported file here.</li>
+          </ol>
+          <p><a href="how-to-export-whatsapp-chat.html">Detailed export guide for iPhone and Android</a></p>
+          <button class="button secondary full" id="demo-button" type="button">No file handy? Use demo data</button>
+        </div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="results hidden" id="results" aria-live="polite">
+      <div class="results-topline">
+        <div>
+          <p class="eyebrow">Your Rewind</p>
+          <h2 id="chat-title">Chat analysis</h2>
+        </div>
+        <div class="results-actions">
+          <button class="button secondary" id="copy-summary" type="button">Copy summary</button>
+          <button class="button primary" id="download-card" type="button">Download share card</button>
+        </div>
+      </div>
+
+      <div class="story-shell">
+        <div class="story-progress" id="story-progress"></div>
+        <article class="story-slide" id="story-slide" tabindex="0"></article>
+        <div class="story-controls">
+          <button class="button ghost" id="prev-slide" type="button">← Back</button>
+          <span id="slide-count">1 / 8</span>
+          <button class="button ghost" id="next-slide" type="button">Next →</button>
+        </div>
+      </div>
+
+      <div class="insight-grid" id="insight-grid"></div>
+      <canvas id="share-canvas" width="1080" height="1350" hidden></canvas>
+    </section>
+
+    <section class="feature-strip" aria-label="What Chat Rewind analyzes">
+      <div><strong>First move</strong><span>Who usually starts the conversation</span></div>
+      <div><strong>Reply speed</strong><span>Median response time for each person</span></div>
+      <div><strong>Chat records</strong><span>Longest streak, silence and busiest day</span></div>
+      <div><strong>Roles</strong><span>Night owl, rapid-fire texter, emoji CEO and more</span></div>
+    </section>
+
+    <section class="privacy-section" id="privacy">
+      <div>
+        <p class="eyebrow">Privacy first</p>
+        <h2>Your messages never leave this page.</h2>
+      </div>
+      <p>Chat Rewind is a static website. The export is parsed with JavaScript in your browser, statistics are computed in memory, and the share image is rendered locally. There are no accounts, no message database, no server upload and no hidden AI processing.</p>
+    </section>
+
+    <section class="faq" id="faq">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions people ask</h2>
+      <details>
+        <summary>Is this an official WhatsApp Wrapped?</summary>
+        <p>No. WhatsApp does not make a Wrapped-style year in review. Chat Rewind is an independent analyzer for files you export yourself.</p>
+      </details>
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes. The analyzer is free because it runs entirely on your device instead of paying for servers to process your private chats.</p>
+      </details>
+      <details>
+        <summary>Can I use a group chat?</summary>
+        <p>Yes. Group chats get participant rankings and awards. One-on-one chats get more detailed first-text and reply-time comparisons.</p>
+      </details>
+      <details>
+        <summary>Why are some old messages missing?</summary>
+        <p>WhatsApp exports can be truncated for very long chats. Chat Rewind analyzes exactly what is inside the file you provide.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span>Chat Rewind — independent, privacy-first chat analytics.</span>
+    <a href="https://github.com/PvPro2008/chat-rewind">Open source</a>
+  </footer>
+</body>
+</html>
