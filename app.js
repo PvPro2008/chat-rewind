@@ -583,7 +583,7 @@ function drawShareCard() {
   ctx.fillText('Make yours free · private by design', 130, 1200);
   ctx.fillStyle = '#063d20';
   ctx.font = '900 34px system-ui, sans-serif';
-  ctx.fillText('pvpro2008.github.io/chat-rewind', 130, 1252);
+  ctx.fillText('chat-rewind.deed.page', 130, 1252);
   return canvas;
 }
 

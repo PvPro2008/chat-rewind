@@ -7,7 +7,7 @@ Free, private-by-design WhatsApp Wrapped-style chat analyzer.
 - Generates wrapped-style slides, participant roles, records, reply speed, streaks, emoji and word stats
 - Renders a downloadable share card locally with Canvas
 
-Live site: https://pvpro2008.github.io/chat-rewind/
+Live site: https://chat-rewind.deed.page/
 
 ## Run locally
 
