@@ -13,6 +13,7 @@ const els = {
   count: document.getElementById('slide-count'),
   grid: document.getElementById('insight-grid'),
   copy: document.getElementById('copy-summary'),
+  share: document.getElementById('share-button'),
   download: document.getElementById('download-card'),
   canvas: document.getElementById('share-canvas')
 };
@@ -21,6 +22,15 @@ const STOPWORDS = new Set(('the,and,for,are,but,not,you,your,yours,all,can,her,h
 
 let analysis = null;
 let slideIndex = 0;
+
+function track(eventName) {
+  try {
+    const key = `chatrewind_2026_${eventName}`;
+    fetch(`https://countapi.mileshilliard.com/api/v1/hit/${key}`, { mode: 'no-cors', keepalive: true }).catch(() => {});
+  } catch (_) {}
+}
+
+track('view');
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>'"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[ch]));
@@ -442,6 +452,7 @@ async function handleFile(file) {
     els.results.classList.remove('hidden');
     renderStory();
     renderInsights(analysis);
+    track('analyze');
     setStatus('Done — your chat never left this device.');
     els.results.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (error) {
@@ -493,6 +504,7 @@ function useDemo() {
   els.results.classList.remove('hidden');
   renderStory();
   renderInsights(analysis);
+  track('demo');
   setStatus('Demo loaded. Now try it with your own export.');
   els.results.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -571,7 +583,7 @@ function drawShareCard() {
   ctx.fillText('Make yours free · private by design', 130, 1200);
   ctx.fillStyle = '#063d20';
   ctx.font = '900 34px system-ui, sans-serif';
-  ctx.fillText('chat-rewind.github.io', 130, 1252);
+  ctx.fillText('pvpro2008.github.io/chat-rewind', 130, 1252);
   return canvas;
 }
 
@@ -623,12 +635,27 @@ document.addEventListener('keydown', event => {
 });
 els.copy.addEventListener('click', async () => {
   await navigator.clipboard.writeText(summaryText());
+  track('copy');
   els.copy.textContent = 'Copied';
   setTimeout(() => { els.copy.textContent = 'Copy summary'; }, 1400);
+});
+els.share.addEventListener('click', async () => {
+  const text = summaryText();
+  track('share');
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'Chat Rewind', text, url: location.origin + location.pathname });
+      return;
+    } catch (_) {}
+  }
+  await navigator.clipboard.writeText(text);
+  els.share.textContent = 'Copied link';
+  setTimeout(() => { els.share.textContent = 'Share'; }, 1400);
 });
 els.download.addEventListener('click', () => {
   const canvas = drawShareCard();
   if (!canvas) return;
+  track('download');
   const link = document.createElement('a');
   link.download = 'chat-rewind-card.png';
   link.href = canvas.toDataURL('image/png');
