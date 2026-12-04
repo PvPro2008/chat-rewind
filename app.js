@@ -561,29 +561,29 @@ function drawShareCard() {
     ['Fastest replies', fastest ? `${fastest.name} · ${formatDuration(fastest.medianReply)}` : '—'],
     ['Main character', `${topRole.name} · ${topRole.role}`]
   ];
-  let y = 570;
+  let y = 720;
   rows.forEach(([label, value], i) => {
     ctx.fillStyle = i % 2 ? 'rgba(16,32,21,0.055)' : 'rgba(105,240,162,0.22)';
-    roundRect(ctx, 120, y - 44, 840, 82, 24);
+    roundRect(ctx, 120, y - 48, 840, 96, 26);
     ctx.fill();
     ctx.fillStyle = 'rgba(16,32,21,0.58)';
     ctx.font = '700 28px system-ui, sans-serif';
     ctx.fillText(label.toUpperCase(), 155, y + 8);
     ctx.fillStyle = '#102015';
     ctx.font = '850 35px system-ui, sans-serif';
-    fitCanvasText(ctx, value, 500, y + 10, 420);
-    y += 105;
+    fitCanvasText(ctx, value, 470, y + 10, 470);
+    y += 125;
   });
 
   ctx.fillStyle = '#102015';
   ctx.font = '900 64px system-ui, sans-serif';
-  ctx.fillText(analysis.topEmoji.length ? analysis.topEmoji.slice(0, 4).map(x => x[0]).join(' ') : '↺', 130, 1135);
+  ctx.fillText(analysis.topEmoji.length ? analysis.topEmoji.slice(0, 4).map(x => x[0]).join(' ') : '↺', 130, 1500);
   ctx.fillStyle = 'rgba(16,32,21,0.62)';
   ctx.font = '600 30px system-ui, sans-serif';
-  ctx.fillText('Make yours free · private by design', 130, 1200);
+  ctx.fillText('Make yours free · private by design', 130, 1615);
   ctx.fillStyle = '#063d20';
   ctx.font = '900 34px system-ui, sans-serif';
-  ctx.fillText('chat-rewind.deed.page', 130, 1252);
+  ctx.fillText('chat-rewind.deed.page', 130, 1670);
   return canvas;
 }
 
